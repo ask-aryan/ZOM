@@ -372,7 +372,7 @@ class Component extends DCLogic {
         this.tx = e.clientX; this.ty = e.clientY;
         const t = e.target;
         const k = t && t.closest ? t.closest('[data-cur]') : null;
-        const l = t && t.closest ? t.closest('a,button,input') : null;
+        const l = t && t.closest ? t.closest('a,button,input,.sc') : null;
         c.setAttribute('data-state', k ? 'eye' : (l ? 'link' : ''));
       },
       submit: (e) => {
