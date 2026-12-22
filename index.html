@@ -694,7 +694,7 @@ class Component extends DCLogic {
           setTimeout(() => this.setState({ note: '' }), 3500);
           return;
         }
-        const waUrl = 'https://wa.me/918529421144?text=' + encodeURIComponent(raw);
+        const waUrl = 'https://wa.me/918529421144?text=' + encodeURIComponent('Hi Zero Orbit Media, I have a question from your website:\n\n' + raw);
         window.open(waUrl, '_blank', 'noopener,noreferrer');
         this.setState({ note: 'Opening WhatsApp with your message.', open: false, msg: '', cMsg: raw });
         setTimeout(() => this.setState({ note: '' }), 3500);
