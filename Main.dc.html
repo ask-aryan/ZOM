@@ -288,7 +288,7 @@ button.tpill:hover{transform:translateY(-2px) scale(1.03);background:var(--tpill
 <input id="askin" type="text" aria-label="Ask Zero Orbit anything" value="{{ msg }}" onChange="{{ type }}" placeholder="Even a random thought." style="flex: 1; min-width: 0; border: 0; background: transparent; color: inherit; min-height: 52px; text-align: center; padding-left: 44px; font-family: 'Inter', sans-serif; font-size: 16px">
 <button type="submit" aria-label="Ask" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M8.5 3.5L13 8l-4.5 4.5"/></svg></button>
 </div>
-<div style="font-family: 'Inter', sans-serif; font-size: 12px; opacity: .7">Try: who are you, what do you make, how do we reach you</div>
+<div style="font-family: 'Inter', sans-serif; font-size: 12px; opacity: .7">Your message opens pre-filled on WhatsApp.</div>
 </form>
 </div>
 
@@ -688,17 +688,16 @@ class Component extends DCLogic {
       },
       submit: (e) => {
         e.preventDefault();
-        const t = (this.state.msg || '').toLowerCase();
-        const has = (w) => w.some((k) => t.indexOf(k) > -1);
-        let i = -1, note = '';
-        if (has(['who', 'about', 'team', 'story', 'zom', 'orbit', 'seed', 'fruit', 'philosophy'])) i = 0;
-        else if (has(['do', 'service', 'work', 'project', 'shoot', 'ad', 'brand', 'strategy', 'make', 'price', 'cost'])) i = 1;
-        else if (has(['reach', 'contact', 'email', 'mail', 'phone', 'call', 'where', 'hire', 'talk', 'hello'])) i = 2;
-        if (!t.trim()) note = 'Type a question, or pick one above.';
-        else if (i < 0) { i = 2; note = 'Best asked in person. Here is how to reach us.'; }
-        if (i >= 0) this.go(i);
-        this.setState({ note: note, open: false, msg: '' });
-        if (note) setTimeout(() => this.setState({ note: '' }), 4500);
+        const raw = (this.state.msg || '').trim();
+        if (!raw) {
+          this.setState({ note: 'Type a message first.', open: false });
+          setTimeout(() => this.setState({ note: '' }), 3500);
+          return;
+        }
+        const waUrl = 'https://wa.me/918529421144?text=' + encodeURIComponent(raw);
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        this.setState({ note: 'Opening WhatsApp with your message.', open: false, msg: '', cMsg: raw });
+        setTimeout(() => this.setState({ note: '' }), 3500);
       }
     });
   }
